@@ -1,0 +1,271 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Белиал Нод</title>
+<style>
+@font-face{font-family:O;src:url(oswald.ttf);font-weight:200 700}
+@font-face{font-family:L;src:url(literata.ttf)}
+@font-face{font-family:Y;src:url(yuji.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#141414;--r:#ed002b;color:#070707}
+main{max-width:950px;margin:auto;background:white;padding:clamp(10px,2vw,26px);container-type:inline-size}
+img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s}
+.frame,aside{overflow:hidden;position:relative;background:black;border:4px solid black}
+.hero{height:61cqw}.hero>.art{width:69%;margin-left:auto;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+h1{position:absolute;top:6%;left:2%;margin:0;font:700 14cqw/.98 O;letter-spacing:-.05em;color:white;transform:rotate(-6deg);paint-order:stroke fill;-webkit-text-stroke:1cqw black}
+em{font:inherit;font-size:1.55em;transition:color .35s}
+.eye{position:absolute;bottom:2%;left:-3%;width:48%;height:30%;border:4px solid white;transform:skew(-10deg);overflow:hidden;background:var(--r)}
+.eye img{transform:skew(10deg) scale(1.12);transition:opacity .4s}
+span{position:absolute;right:2%;top:50%;transform:translateY(-45%) rotate(6deg);color:var(--r);writing-mode:vertical-rl;font:12cqw/1 Y;opacity:0;transition:.38s;pointer-events:none}
+.hero span,.end span{font-size:24cqw}
+.frame:is(:hover,.lit) span,summary:focus-visible span{opacity:1;transform:translateY(-50%) rotate(-5deg)}
+.frame:is(:hover,.lit) em{color:var(--r)}
+.frame:not(.hero):is(:hover,.lit)>img{transform:scale(1.04)}
+button{display:block;margin:1em auto;background:white;color:black;border:0;border-bottom:1px solid;cursor:pointer;font:500 15px O}
+button:hover{color:var(--r)}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details{margin:1.7cqw 0}summary .frame{height:30cqw}
+summary .art,.end .art{width:76%;margin-left:auto;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+b{position:absolute;left:2%;top:50%;transform:translateY(-50%);background:white;border:2px solid;padding:1.6cqw;width:36%;font:500 2.12cqw/1.26 O;text-transform:uppercase}
+details:nth-of-type(even) summary .art{margin:0;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+details:nth-of-type(even) b{left:auto;right:2%}details:nth-of-type(even) span{left:2%;right:auto}
+details:nth-of-type(5) .frame,details:nth-of-type(6) .frame,.end{height:46cqw}
+details:nth-of-type(5) b,details:nth-of-type(7) b{border-radius:50%;padding:4cqw 2cqw;text-align:center}
+section{display:flex;gap:3cqw;margin:2.5cqw 0;animation:open .35s ease}
+section div{width:73%}aside{flex:1}aside img{position:absolute}
+details:nth-of-type(odd) section{flex-direction:row-reverse}
+section,.bridge{font:clamp(16px,2cqw,18px)/1.62 L;hyphens:auto}
+p{margin:0 0 1em}p:last-child{margin:0}
+.bridge{margin:5cqw auto;width:80%}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:670px){summary .frame,details:nth-of-type(5) .frame,details:nth-of-type(6) .frame,.end{height:64cqw}b{width:49%;font-size:3.3cqw;padding:2cqw}section{display:block}section div,.bridge{width:100%}aside{display:none}section{margin:5cqw 0}.frame{border-width:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details:nth-of-type(7) b,details:nth-of-type(5) b{border-radius:0;padding:1.6cqw;text-align:left}summary .frame{min-height:37cqw}summary b{width:41%}em{font-size:1.46em}.eye{background:var(--r)}.eye .art{background:var(--r)}.eye img{mix-blend-mode:multiply}.eye svg{display:none}.hero:is(:hover,.lit) .eye{background:var(--r)}@media(max-width:670px){summary b{width:53%;font-size:3cqw}}.art{height:100%;position:relative;overflow:hidden}
+.art img{position:absolute;inset:0;transform:none!important;opacity:1!important}
+.art svg{position:absolute;fill:#d80023;opacity:.78;transition:opacity .4s;pointer-events:none}
+.eye .art{transform:skew(10deg) scale(1.13)}
+.frame:is(:hover,.lit) svg,aside:hover svg{opacity:1}
+.frame span,.hero span,.end span{font-size:5.7cqw;line-height:1;letter-spacing:.08em;padding:1.2cqw .38cqw;border:2px solid currentColor;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px currentColor;background:white;top:27%;transform:translateY(-42%) rotate(-4deg);opacity:0}
+.frame:is(:hover,.lit) span,summary:focus-visible span{transform:translateY(-50%) rotate(-4deg);opacity:1}
+section:nth-of-type(even){flex-direction:row-reverse}details:nth-of-type(odd) section:nth-of-type(even){flex-direction:row}
+section{align-items:center;margin:1.6cqw 0}aside{align-self:stretch;min-height:16cqw}aside .art{position:absolute;inset:0}
+summary .frame{height:auto!important;display:flex;align-items:center;min-height:29cqw;padding:2cqw}
+summary .art{position:absolute;right:0;top:0}
+details:nth-of-type(even) summary .art{left:0}
+summary b,details:nth-of-type(even) summary b{position:relative;top:auto;left:auto;right:auto;transform:none;font-size:1.94cqw;width:39%}
+details:nth-of-type(even) summary b{margin-left:auto}
+details:nth-of-type(8) .frame,details:nth-of-type(10) .frame{min-height:43cqw}
+@media(max-width:670px){summary .frame{min-height:52cqw}summary b,details:nth-of-type(even) summary b{width:53%;font-size:3.2cqw}section{margin:4cqw 0}.frame span{font-size:7cqw}}.art svg,.frame:is(:hover,.lit) svg,aside:hover svg{opacity:0}
+.frame span,.hero span,summary:focus-visible span{font-size:16cqw;line-height:1;letter-spacing:-.14em;border:0;box-shadow:none;background:none;top:48%;right:-1%;padding:0;transform:translateY(-42%) rotate(9deg);opacity:0;transition:.3s}
+.hero span{font-size:36cqw}
+details:nth-of-type(even) span{left:-1%}
+.frame:is(:hover,.lit) span{opacity:0}
+.hero:is(:hover,.lit) em{color:white}
+@media(hover:hover){
+.frame:hover .art svg,aside:hover .art svg{opacity:.94}
+.frame:hover span,.hero:hover span{opacity:.94;transform:translateY(-50%) rotate(4deg)}
+.hero:hover em{color:var(--r)}
+}
+@media(max-width:670px){
+.book details:not([open]),.book details[open]{width:100%!important}
+.book details summary{width:94%!important}
+.book summary .frame{min-height:40cqw}
+.book summary b,.book:not(:has(details[open])) summary b{width:44%;font-size:3.55cqw;padding:1.6cqw}
+.book{gap:3cqw}.book span,.book:not(:has(details[open])) span{font-size:21cqw}
+}@font-face{font-family:Action;src:url(ActionMan.ttf)}
+html{scrollbar-gutter:stable}
+.book{position:relative;overflow-anchor:none}
+.book details{margin:0;position:absolute;width:51%;left:0;--h:31cqw}
+.book details:nth-child(even){left:52.6%;width:47.4%;--h:25cqw}
+.book details:nth-child(3),.book details:nth-child(7){--h:24cqw}
+.book details:nth-child(4),.book details:nth-child(8){--h:33cqw}
+.book details:nth-child(6){--h:27cqw}
+.book details:nth-child(9){--h:32cqw}
+.book details:nth-child(10){--h:24cqw}
+.book summary .frame{min-height:var(--h);height:auto;padding:1.2cqw}
+.book details summary b,.book details:nth-of-type(even) summary b{font:normal clamp(15px,2.1cqw,20px)/1.07 Action,O;text-transform:none;text-align:center;padding:1cqw;width:49%;border-radius:0;text-wrap:balance}
+.book details:first-child summary b{width:63%;font-size:clamp(14px,1.98cqw,19px)}
+.book summary span{font-size:12cqw}
+details[open] summary b{color:white;background:black;border-color:white}
+
+.book section{display:block;margin:0;padding:1.6cqw .8cqw;animation:none;font-size:clamp(16px,1.85cqw,18px)}
+.book section div{width:100%}
+.book aside{display:block;height:13cqw;margin:0 0 1.4cqw}
+.book section:first-of-type aside{display:none}
+.book section>div{hyphens:auto}
+@media(max-width:670px){
+.book{height:auto!important}
+.book details,.book details:nth-child(even){position:static;width:100%;margin-bottom:3cqw}
+.book summary .frame{min-height:43cqw;padding:2cqw}
+.book details summary b,.book details:nth-of-type(even) summary b,.book details:first-child summary b{font-size:clamp(15px,4cqw,20px);padding:2cqw}
+.book section{padding:3cqw 1cqw}
+.book aside{height:27cqw}
+}.book details,.book details:nth-child(even){width:100%;position:relative;left:auto;margin:0;pointer-events:none}
+.book summary,.book section{pointer-events:auto}
+.book summary{width:49%;margin:0}
+.book details:nth-child(even) summary{margin-left:auto;width:47%}
+.book details:nth-child(3) summary,.book details:nth-child(7) summary{width:43%}
+.book details:nth-child(4) summary,.book details:nth-child(8) summary{width:47%}
+.book section{padding:2cqw 0;font-size:clamp(16px,2.1cqw,19px)}
+.book section:first-of-type{padding-top:3cqw}
+.book section:last-of-type{padding-bottom:3cqw}
+.book details[open]:not([data-closing])+details{margin-top:1cqw!important}
+@media(max-width:670px){
+.book details:nth-child(n){margin:0 0 6cqw!important}
+.book details:nth-child(n) summary{width:91%}
+.book section{padding:4cqw 0}
+}.book details:nth-child(n+2){margin-top:5cqw}
+.book details:is(:nth-child(6),:nth-child(10)) summary{width:100%}
+.book details:nth-child(3) summary{width:67%;margin-left:7%}
+.book details:nth-child(9) summary{width:71%;margin-left:auto;margin-right:5%}
+@media(min-width:671px){
+.book details:nth-child(2){margin-top:-12cqw}
+.book details:nth-child(5){margin-top:-14cqw}
+.book details:nth-child(8){margin-top:-9cqw}
+.book details:is(:nth-child(6),:nth-child(10)) summary b{width:28%;font-size:2.55cqw}
+.book details:is(:nth-child(3),:nth-child(9)) summary b{width:35%}
+.book details:nth-child(6){--h:26cqw}
+.book details:nth-child(9){--h:23cqw}
+.book details:nth-child(10){--h:23cqw}
+}.book details{interpolate-size:allow-keywords;transition:margin-top .48s cubic-bezier(.22,.7,.25,1)}
+.book summary b{transition:color .25s,background .25s,border-color .25s}
+.book summary .art{transition:scale .55s ease}
+.book summary .frame{container-name:none}
+.book summary .frame span,.book summary:focus-visible .frame span{
+ inset:0 auto 0 0;width:24%;height:100%;display:flex;align-items:center;justify-content:center;
+ writing-mode:vertical-rl;font:normal 10cqw/1 Y;letter-spacing:0;transform:none;
+ z-index:0;clip-path:inset(0 0 100%);transition:clip-path .5s ease,opacity .28s;overflow:hidden
+}
+.book details:nth-child(even) summary .frame span{left:auto;right:0}
+.book summary .frame b{z-index:1}
+.book summary:is(:hover,:focus-visible) .frame span{opacity:1;clip-path:inset(0);transform:none}
+.book summary:is(:hover,:focus-visible) .art{scale:1.025}
+.book summary .frame:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--r);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.book details:nth-child(even) .frame:after{transform-origin:right}
+.book details[open] .frame:after,.book summary:hover .frame:after{transform:scaleX(1)}
+.hero.frame span,.hero.frame:hover span{right:0;left:auto;top:3%;font-size:13cqw;transform:rotate(5deg)}
+.book details:nth-child(7)::before{
+ content:'';display:block;margin:8cqw 0 7cqw;height:14cqw;
+ background:linear-gradient(112deg,black 0 14%,white 14% 14.6%,transparent 14.6% 85%,white 85% 85.6%,black 85.6%),url(9.jpg) center 43.5% / 165% auto no-repeat,var(--r);
+ background-blend-mode:normal,multiply,normal;
+ clip-path:polygon(0 23%,100% 0,100% 76%,0 100%)
+}
+.book details:nth-child(n+7) summary b{background:black;color:white;border:2px solid white}
+.book details:nth-child(n+7)[open] summary b{background:white;color:black;border-color:black}
+@media(max-width:670px){.book summary .frame span{font-size:18cqw}.book details:nth-child(7)::before{height:20cqw}}
+@media(prefers-reduced-motion:reduce){.book details::details-content{transition:none!important}}.book summary .frame span{writing-mode:horizontal-tb;flex-direction:column;justify-content:space-between;font-size:7.2cqw;line-height:1;padding:.4cqw 0}
+.book summary .frame span i{font-style:normal}
+.book details:nth-child(10) summary .frame span{justify-content:flex-start}
+.book details:nth-child(7) summary .frame{min-height:31cqw}
+@media(max-width:670px){.book summary .frame span{font-size:10cqw}.book details:first-child summary .frame{min-height:57cqw}.book details:nth-child(7) summary .frame{min-height:50cqw}}.profile{display:flex;align-items:center;gap:2cqw;border-bottom:3px solid;margin-top:1cqw;padding:1.2cqw 0 2cqw}
+.profile dl{margin:0;display:grid;grid-template-columns:1fr 1.65fr 1fr 1fr 1fr;flex:1}
+.profile dl div{border-left:2px solid;padding-left:2cqw}
+.profile dl div:first-child{border:0;padding:0}
+.profile dt{font:500 clamp(11px,1.65cqw,15px)/1.2 O;letter-spacing:.06em;text-transform:uppercase}
+.profile dd{margin:.5cqw 0 0;font:normal clamp(17px,3.2cqw,30px)/1.1 Action,O}
+#all{display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border:0;color:white;background:black;transition:background .2s}
+#all:hover,#all:focus-visible{background:var(--r)}
+#all[data-active] svg path{d:path("M4 12H20")}
+.book{margin-top:4cqw}
+@media(max-width:550px){
+.profile{padding:3cqw 0;gap:1cqw}
+.profile dl{grid-template-columns:1fr 1.55fr 1fr;row-gap:3cqw}
+.profile dl div:nth-child(4){border:none;padding:0}
+.profile dl div:nth-child(2){grid-row:1;grid-column:2}
+.profile dl div:nth-child(3){grid-row:1;grid-column:3}
+.profile dt{letter-spacing:0;font-size:10px}
+.profile dd{font-size:clamp(15px,4.7cqw,21px)}
+}.switch{height:0;position:relative;z-index:3;top:4cqw}
+#all{position:absolute;right:0;top:0;width:clamp(44px,7cqw,63px);height:auto;aspect-ratio:1;border:3px solid black;box-shadow:inset 0 0 0 3px white}
+#all svg{width:53%;height:53%}
+.art{isolation:isolate}
+.art svg{overflow:visible}
+.art svg path:first-child{mix-blend-mode:screen;stroke:#d80023;stroke-width:2;stroke-linejoin:round}
+.art svg path+path{mix-blend-mode:multiply}
+@media(hover:hover){.frame:hover .art svg,aside:hover svg{opacity:1}}
+@media(max-width:670px){.switch{top:3cqw}.book{margin-top:calc(44px + 6cqw)}}.art svg{opacity:1!important;transition:none}.art svg path{opacity:0;transition:opacity .32s}@media(hover:hover){.frame:hover .art svg path,aside:hover .art svg path{opacity:1}}.profile{margin:0;padding:0 0 1.2cqw;gap:2.4cqw}
+.profile .flag{align-self:flex-start;width:7.5cqw;height:auto;filter:grayscale(1) contrast(1.14);transition:filter .35s}
+.profile .flag:hover,.profile .flag:active{filter:none}
+.profile dl{grid-template-columns:1.55fr 1fr 1fr .95fr .72fr;align-items:center;padding-top:1cqw}
+.profile dl div{padding-left:1.9cqw}
+@media(max-width:550px){
+.profile{padding-bottom:2.5cqw}
+.profile .flag{width:11cqw}
+.profile dl{grid-template-columns:1fr 1fr 1fr;padding-top:2cqw;row-gap:2cqw}
+.profile dl div:nth-child(n){grid-row:auto;grid-column:auto}
+.profile dl div:first-child{grid-column:1/3}
+.profile dl div:nth-child(5){grid-row:1;grid-column:3}
+.profile dl div:nth-child(2){border:0;padding:0}
+.profile dl div:nth-child(4){border-left:2px solid;padding-left:1.9cqw}
+}html,body,main{background:transparent;scrollbar-gutter:auto}
+body{--ink:#131313;--paper:#fff;color:var(--ink)}
+html[data-theme=dark] body{--ink:#f2f2f2;--paper:#151515}
+main{padding:0 0 12px}
+.frame,aside{color:black}
+.profile,.profile dl div{border-color:var(--ink)}
+html[data-theme=dark] :is(.frame,aside){outline:1px solid #aaa;outline-offset:-1px}
+html[data-theme=dark] .flag{filter:grayscale(1) contrast(1.15) drop-shadow(0 1px 1px #ddd)}
+html[data-theme=dark] .flag:hover{filter:none}
+#theme{position:absolute;right:calc(clamp(44px,7cqw,63px) + 10px);top:0;width:clamp(44px,7cqw,63px);aspect-ratio:1;margin:0;padding:0;display:grid;place-items:center}
+#theme,#all{border:3px solid var(--ink);box-shadow:inset 0 0 0 3px var(--paper);background:var(--ink);color:var(--paper)}
+#theme:hover,#all:hover,#theme:focus-visible,#all:focus-visible{background:var(--r);color:white}
+@media(max-width:370px){.profile dd{font-size:14px}.profile dt{font-size:9px}}.profile dl,.book section>div{text-shadow:0 0 2px var(--paper),0 0 4px var(--paper)}</style><main><div class="hero frame"><div class="art" data-y="30"><img src="0.jpg" style="object-position:50% 30%" alt=""><svg viewBox="0 0 500 500"><path d="M169 130L163 150L166 161L159 151Z M179 130L173 157L171 153Z M188 132L184 155L179 156L176 163L178 152L182 152Z M163 218L202 226L174 226L161 228Z M295 228L308 211L319 214L316 242L315 217L308 214Z M214 284L218 285L219 294Z M235 289L236 280L243 279Z"/><path fill="#ff0028" d="M213 206L227 209L226 214Q216 214 213 206Z"/></svg></div><h1>БЕЛИАЛ<br><em>НОД</em></h1><span>我</span><div class="eye"><div class="art" data-y="36"><img src="1.jpg" style="object-position:50% 36%" alt=""><svg viewBox="0 0 500 500"><path d="M120 230Q172 243 194 238L244 250L265 252L235 252L209 261Q171 261 161 254L163 241Z M354 254L374 235L386 234L388 220L400 217L391 227L398 245L390 247L384 239L375 239Z M139 411L153 416L151 434Z M175 441L179 421L193 425L184 428Z"/><path fill="#ff0028" d="M106 136L128 151L129 161Q108 160 106 136Z M299 188L334 181Q326 201 299 188Z"/></svg></div></div></div><div class="profile"><img class="flag" src="hills.png" alt="Герб Хиллсгарда"><dl><div><dt>Происхождение</dt><dd>Хиллсгард</dd></div><div><dt>Возраст</dt><dd>17 лет</dd></div><div><dt>Рост</dt><dd>187 см</dd></div><div><dt>Вес</dt><dd>83 кг</dd></div><div><dt>Клан</dt><dd>Нод</dd></div></dl><img class="flag" src="nod.png" alt="Знамя клана Нод"></div><div class="switch"><button id="theme" aria-label="Сменить тему" title="Сменить тему"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button><button id="all" aria-label="Раскрыть все кадры"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12H20 M12 4V20"/></svg></button></div><div class="book"><details><summary title="Белиал Нод"><div class="frame"><div class="art" data-y="50"><img src="58.jpg" style="object-position:50% 50%" alt=""></div><span aria-hidden="true"><i>血</i><i>統</i></span><b>Не злодейства ли исполнена пропасть, что пролегает между тем, что есть у человека, и тем, чего от него требуют?</b></div></summary><section><div>От ребёнка, разумеется, не требуют ничего такого, чего он не сумел бы однажды исполнить, и в семье Нод были готовы подождать, пока он вырастет, получит надлежащее воспитание и сам поймёт, сколь многим обязан тем, кто позаботился о его будущем. При этом будущее его обсуждали уже тогда, когда он ещё не умел произнести собственного имени, и всякий раз, заводя речь о том, что ему надлежит будет сделать для рода, старшие проявляли куда больше согласия, чем в разговорах о том, какое место ему в этом роду полагается.</div></section><section><aside><div class="art" data-y="49"><img src="23.jpg" style="object-position:50% 49%" alt=""></div></aside><div>У родившегося вне брака мальчика были родственники и в основной семье, и в побочной, и ни одна из сторон родства не оспаривала, хотя из признания этого обстоятельства каждая выводила свои обязательства для другой. Впрочем, в одном сомнений не возникало: когда он достаточно подрастёт, ему следует дать хорошее образование, приучить к порядку и объяснить, что фамилия ко многому обязывает. Что именно она ему даёт, можно было решить позднее.</div></section></details><details><summary title="М. Ю. Лермонтов, «Герой нашего времени», «Фаталист»"><div class="frame"><div class="art" data-y="44"><img src="24.jpg" style="object-position:50% 44%" alt=""><svg viewBox="0 0 500 500"><path d="M280 134L278 165L284 171L286 184L275 166Z M299 136L301 156L298 164L296 154Z M325 137L324 169L311 177L309 184L311 173L321 166Z M258 252L341 256L300 272L289 271Z"/><path fill="#ff0028" d="M223 200L242 206Q230 215 223 200Z M355 211L374 207Q368 220 355 211Z"/></svg></div><span aria-hidden="true"><i>疑</i><i>問</i></span><b>Я люблю сомневаться во всем…</b></div></summary><section><div>Он рано выучился отвечать на вопросы о долге, потому что их задавали за столом, на уроках и во дворе, где особенно любили напоминать, что от его старания однажды будут зависеть другие люди. С ответами у него обыкновенно всё было в порядке, хотя куда больше мальчика занимало то, отчего эти самые люди уже сейчас позволяют себе распоряжаться им. Когда же он впервые об этом спросил, ему сказали, что для подобных разговоров он ещё слишком молод. Этим ответом он некоторое время довольствовался и только впоследствии заметил, что для разговоров о его обязанностях возраст ни разу не оказался помехой.</div></section></details><details><summary title="А. С. Пушкин, «Евгений Онегин», глава II"><div class="frame"><div class="art" data-y="48"><img src="51.jpg" style="object-position:50% 48%" alt=""></div><span aria-hidden="true"><i>勝</i><i>負</i></span><b>Мы все глядим в Наполеоны…</b></div></summary><section><div>С годами у него появилась весьма скверная привычка обращать любое занятие в состязание. Будь то уроки, упражнения во дворе или какое-нибудь совершенно заурядное поручение, мальчику непременно хотелось управиться с ним лучше остальных. Особенно занимали его те немногие, кому удавалось в чём-либо его превзойти, и порой одного неудачного состязания хватало, чтобы он на несколько недель увлёкся тем, к чему прежде не проявлял ни малейшего интереса. Поражения он признавал без особых препирательств, хотя победителю редко доводилось долго наслаждаться покоем. Со временем наставники обнаружили, что куда проще заинтересовать мальчика каким-нибудь занятием, упомянув о чужих успехах, нежели объясняя ему пользу оного.</div></section></details><details><summary title="А. С. Грибоедов, «Горе от ума», действие II"><div class="frame"><div class="art" data-y="46"><img src="10.jpg" style="object-position:50% 46%" alt=""></div><span aria-hidden="true"><i>序</i><i>列</i></span><b>А судьи кто?</b></div></summary><section><div>Вместе с тем всё меньшее почтение он испытывал к старшим. Поначалу ему хотелось выяснить, что именно надлежит сделать, чтобы обстоятельства его рождения перестали возникать в каждом разговоре, но со временем сам вопрос стал казаться ему довольно нелепым. Люди, которым доводилось указывать ему на происхождение, и сами редко могли назвать какое-нибудь дело, исполненное ими с особенным искусством. Зато среди тех, чьё слово в семье весило немного, находились люди, которым старшие без колебаний доверяли поручения, стоило лишь выясниться, что от результата зависит что-нибудь существенное. Подобный порядок вещей сперва вызывал у мальчика недоумение, а затем стал откровенно забавлять. Выходило, что для превосходства над другим человеком порой достаточно было всего лишь удачно родиться. Более скучного способа возвыситься над остальными он и представить себе не мог.</div></section><section><aside><div class="art" data-y="49"><img src="22.jpg" style="object-position:50% 49%" alt=""></div></aside><div>Некоторое время он оставлял эти соображения при себе, а потом стал высказывать их за столом, во дворе и при тех родственниках, в присутствии которых подобные вещи прежде полагалось обсуждать вполголоса. Однажды, когда при нём снова заговорили о том, кому из молодых людей можно доверить самостоятельное поручение, он предложил начать с того, что каждый уже сумел сделать, и лишь затем, если этого окажется недостаточно, справляться о его родителях. Ему велели проявить уважение к порядку, благодаря которому семья держалась столько лет. Он с лёгкой усмешкой согласился, что порядок заслуживает уважения, и попросил только уточнить, в чём тот помог разобраться на этот раз. Вопрос запомнили лучше, чем повод, по которому он был задан.</div></section></details><details><summary title="А. С. Грибоедов, «Горе от ума», действие II"><div class="frame"><div class="art" data-y="68"><img src="3.jpg" style="object-position:50% 68%" alt=""></div><span aria-hidden="true"><i>拒</i><i>絶</i></span><b>Служить бы рад, прислуживаться тошно.</b></div></summary><section><div>Когда старшие объявили, что ему надлежит поступить в городскую стражу Хиллсгарда, всё уже успели обсудить с людьми, от которых зависело его назначение. Он поблагодарил за хлопоты и отказался. Сама по себе служба не казалась ему чем-то предосудительным, однако перспектива провести следующие несколько лет в подчинении у людей, чьё превосходство над ним исчерпывалось званием, совершенно его не прельщала. За столом, при нескольких родственниках, юноша заметил, что старшие, должно быть, чрезвычайно высокого мнения о собственных способностях, раз берутся распорядиться не только своими жизнями, но и его. Родитель из основной семьи поручился за него прежде, чем разговор успел принять совсем уж скверный оборот.</div></section></details><details><summary title="А. С. Пушкин, «Из Пиндемонти»"><div class="frame"><div class="art" data-y="56"><img src="53.jpg" style="object-position:50% 56%" alt=""></div><span aria-hidden="true"><i>自</i><i>由</i></span><b>Иная, лучшая, потребна мне свобода…</b></div></summary><section><div>В гильдию Квестпоста он вступил вскоре после того разговора. Здесь ему предстояло начинать с самых низов, что, как ни странно, нисколько не оскорбляло его самолюбия. Куда больше юношу занимала возможность собственными силами превзойти тех, кто находился выше, и выяснить, сколь многого в действительности стоят люди, о которых ему доводилось слышать столько занимательного. Уходя, он не стал обещать старшим, что однажды они признают его правоту. Признание их к тому времени уже мало его интересовало, да и сам юноша не сомневался, что впереди его ждут куда более достойные соперники.</div></section></details><details><summary title="А. С. Пушкин, «Евгений Онегин», глава II"><div class="frame"><div class="art" data-y="20"><img src="25.jpg" style="object-position:50% 20%" alt=""><svg viewBox="0 0 500 500"><path d="M223 11L216 46L222 63L209 50Z M238 13L241 48L233 45Z M258 13L264 45L253 60L252 49L259 44Z M185 154L215 136L225 119Q245 116 258 121L265 138L286 156L260 138L221 135Z M344 170L365 155L378 156L387 147L384 159L390 166L368 161Z"/><path fill="#ff0028" d="M148 123Q159 92 181 121Z M304 118Q317 92 332 123Z"/></svg></div><span aria-hidden="true"><i>傲</i><i>慢</i></span><b>Мы почитаем всех нулями, а единицами — себя.</b></div></summary><section><div>Самовлюблённый, заносчивый, эгоцентричный и до безобразия высокого о себе мнения, Нод питает совершенно нездоровую симпатию к собственной персоне, считая себя мерилом всего и вся. При этом парень совершенно не нуждается ни в чужом одобрении, ни в лести, ни даже в возможности лишний раз поведать окружающим о собственном великолепии, ибо исключительность его, по его же мнению, настолько очевидна, что говорить о ней всерьёз было бы столь же нелепо, как доказывать существование солнца.</div></section></details><details><summary title="А. С. Грибоедов, «Горе от ума», действие III"><div class="frame"><div class="art" data-y="52"><img src="2.jpg" style="object-position:50% 52%" alt=""></div><span aria-hidden="true"><i>嘲</i><i>笑</i></span><b>Шутить! и век шутить!</b></div></summary><section><div>Насмешливый, язвительный и донельзя надменный, юноша весьма охоч до всевозможных колкостей. И совершенно неважно, кто перед ним — товарищ, наставник или какая-нибудь высокопоставленная особа, — если что-то покажется ему глупым или нелепым, он едва ли откажет себе в удовольствии это прокомментировать. Чужие промахи забавляют его, чужие возмущения веселят, а попытки воззвать к его скромности вызывают искреннее недоумение. При всём этом юноша на удивление незлопамятен и, вдоволь поиздевавшись над собеседником или даже затеяв с ним драку, уже на следующий день способен вести себя так, словно ничего особенного меж ними и не произошло. Затаивать обиды и вынашивать планы мести парень считает занятием мелочным и недостойным собственной персоны.</div></section></details><details><summary title="А. С. Грибоедов, «Горе от ума», действие III"><div class="frame"><div class="art" data-y="26"><img src="55.jpg" style="object-position:50% 26%" alt=""></div><span aria-hidden="true"><i>頂</i><i>点</i></span><b>Чины людьми даются…</b></div></summary><section><div>Стоит кому-нибудь оказаться в чём-либо лучше него, как Нод преисполняется неистовым, едва ли не навязчивым желанием превзойти этого человека, даже если прежде не питал ни малейшего интереса к тому, в чём тот преуспел. И дело тут вовсе не в зависти — сам факт существования кого-либо, превосходящего его, кажется юноше досадным недоразумением, которое непременно следует исправить. При этом парень весьма щепетилен в вопросах честности соперничества. Какой, собственно, толк в победе, если она ничего не говорит о том, кто из двоих сильнее? Вполне способен Нод и признать собственное поражение, не прибегая к оправданиям, вот только оставить всё как есть он совершенно не намерен.</div></section><section><aside><div class="art" data-y="25"><img src="59.jpg" style="object-position:50% 25%" alt=""></div></aside><div>Всякая система, в которой положение человека определяется чем-либо помимо его силы, кажется юноше до безобразия скучной. Родословные, титулы, возраст, богатство и прочие обстоятельства, позволяющие одному возвышаться над другим, вызывают у него лишь снисходительную усмешку. И дело тут вовсе не в неприятии социального неравенства — напротив, сама идея неравенства ему весьма симпатична. Просто куда занимательнее был бы мир, в котором всякий мог бы оспорить положение стоящего над ним. Разумеется, в подобном мире Нод отводит себе место на самой вершине. Чужд парень и всякого рода предрассудкам, ибо ни раса, ни пол, ни происхождение собеседника не представляют для него особого интереса. В конце концов, смотреть на всех свысока можно и без подобных предубеждений.</div></section></details><details><summary title="А. С. Грибоедов, «Горе от ума», действие III"><div class="frame"><div class="art" data-y="40"><img src="20.jpg" style="object-position:50% 40%" alt=""><svg viewBox="0 0 500 500"><path d="M217 148L215 165L224 175L213 167Z M225 150L228 163L225 167Z M231 147L238 161L231 174L234 161Z M211 211L226 206L252 205L239 209L232 214L222 214Z"/><path fill="#ff0028" d="M193 193L207 194Q202 202 193 193Z M258 188L269 185Q266 194 258 188Z"/></svg></div><span aria-hidden="true"><i>我</i></span><b>Я странен&#59; а не странен кто ж?</b></div></summary><section><div>Своенравный, своевольный и упрямый до идиотизма, юноша терпеть не может, когда кто-либо пытается распоряжаться его персоной. Чужие наставления воспринимает снисходительно, требования — с раздражением, а нравоучения нередко превращает в повод поиздеваться над собеседником. Даже будучи частью какого-либо коллектива, парень прежде всего думает о себе и собственных прихотях, а потому едва ли стоит рассчитывать на его содействие, апеллируя исключительно к чувству долга или товарищества.</div></section><section><aside><div class="art" data-y="49"><img src="57.jpg" style="object-position:50% 49%" alt=""></div></aside><div>Высокомерный, самодовольный нарцисс с непомерно раздутым самомнением и совершенно атрофированной скромностью. И что, пожалуй, самое неприятное — за всем этим не скрывается ни неуверенности, ни желания кому-либо что-либо доказать. Нод действительно настолько хорошего о себе мнения.</div></section></details></div></main>
+<script> const resize=new ResizeObserver(entries=>{for(let {target:t,contentRect:{width:w,height:h}} of entries){let d=Math.max(w,h);Object.assign(t.querySelector('svg').style,{width:d+'px',height:d+'px',left:(w-d)/2+'px',top:(h-d)*t.dataset.y/100+'px'})}})
+document.querySelectorAll('.art svg').forEach(el=>resize.observe(el.parentNode))
+
+const panels=[...document.querySelectorAll('details')],button=document.querySelector('#all')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const expanded=p=>p.open&&!p.hasAttribute('data-closing')
+function sync(){const active=panels.some(expanded);button.toggleAttribute("data-active",active);const label=active?"Свернуть все кадры":"Раскрыть все кадры";button.setAttribute("aria-label",label)}
+function show(p,on){
+ const inner=p.lastElementChild
+ const start=p.open?inner.getBoundingClientRect().height:0
+ inner.getAnimations().forEach(a=>a.cancel())
+ p.toggleAttribute('data-closing',!on)
+ p.open=true
+ const done=()=>{p.open=on;p.removeAttribute('data-closing');sync()}
+ if(reduced.matches){done();return}
+ const h=inner.scrollHeight
+ const anim=inner.animate([{height:start+'px',opacity:start?1:0},{height:(on?h:0)+'px',opacity:on?1:0}],{duration:450,easing:'cubic-bezier(.22,.7,.25,1)'})
+ anim.onfinish=done
+ sync()
+}
+panels.forEach(p=>{
+ const inner=document.createElement('div')
+ inner.style.overflow='hidden'
+ inner.append(...p.querySelectorAll('section'));p.append(inner)
+ p.firstElementChild.onclick=e=>{e.preventDefault();show(p,!expanded(p))}
+})
+button.onclick=()=>{const state=!panels.some(expanded);panels.forEach(p=>{if(expanded(p)!==state)show(p,state)})}
+
+const root=document.documentElement, themeSwitch=document.getElementById('theme')
+const media=matchMedia('(prefers-color-scheme: dark)')
+const embedded=parent!==window
+let host,received,override
+try{if(embedded)host=parent.document.documentElement}catch{}
+function paint(){
+ const state=override||received||host?.dataset.theme
+ root.dataset.theme=['dark','light'].includes(state)?state:media.matches?'dark':'light'
+ themeSwitch.title=themeSwitch.ariaLabel=root.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему'
+}
+themeSwitch.onclick=()=>{override=root.dataset.theme==='dark'?'light':'dark';paint()}
+media.addEventListener('change',paint)
+if(host)new MutationObserver(()=>{override=null;paint()}).observe(host,{attributes:true,attributeFilter:['data-theme']})
+paint()
+if(embedded){
+ const page=document.querySelector('main')
+ addEventListener('resize',()=>report())
+ let last=0,timer
+ function report(force=false){
+  const height=Math.ceil(page.getBoundingClientRect().height)+2
+  if(force||height!==last){last=height;parent.postMessage({type:'anketa-height',height},'*')}
+ }
+ addEventListener('message',e=>{
+  if(e.source!==parent)return
+  const d=e.data
+  if(d?.type==='anketa:connect')report(true)
+  const value=typeof d==='string'?d:d?.type==='theme'?d.theme:null
+  if(['dark','light','auto'].includes(value)){received=value;override=null;paint()}
+ })
+ new ResizeObserver(()=>{if(!timer)timer=setTimeout(()=>{timer=null;report()},175)}).observe(page)
+ addEventListener('load',()=>report(true))
+ document.fonts.ready.then(()=>{report();setTimeout(()=>report(true),500)})
+ parent.postMessage({type:'anketa:ready'},'*')
+ report()
+}</script></html>

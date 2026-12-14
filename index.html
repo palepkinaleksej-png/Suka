@@ -194,6 +194,7 @@ details[open] summary b{color:white;background:black;border-color:white}
 .profile dl div:nth-child(2){border:0;padding:0}
 .profile dl div:nth-child(4){border-left:2px solid;padding-left:1.9cqw}
 }html{color-scheme:light dark}
+html.auto-height,html.auto-height body{overflow:clip}
 html,body,main{background:transparent!important;scrollbar-gutter:auto}
 body{--ink:#131313;--paper:#fff;color:var(--ink)}
 html[data-theme=dark] body{--ink:#f2f2f2;--paper:#151515}
@@ -251,20 +252,43 @@ if(host)new MutationObserver(()=>{override=null;paint()}).observe(host,{attribut
 paint()
 if(embedded){
  const page=document.querySelector('main')
- addEventListener('resize',()=>report())
- let last=0,timer
+ let last=0,timer,fallback
+ function fit(){
+  root.classList.add('auto-height')
+  clearTimeout(fallback)
+  // Preserve access if the host does not resize its iframe.
+  fallback=setTimeout(()=>{
+   if(page.getBoundingClientRect().height>innerHeight+1)root.classList.remove('auto-height')
+  },1200)
+ }
+ fit()
  function report(force=false){
-  const height=Math.ceil(page.getBoundingClientRect().height)+2
-  if(force||height!==last){last=height;parent.postMessage({type:'anketa-height',height},'*')}
+  const height=Math.ceil(page.getBoundingClientRect().height)+4
+  if(force||height!==last){
+   if(height>innerHeight+4&&root.classList.contains('auto-height'))fit()
+   last=height;parent.postMessage({type:'anketa-height',height},'*')
+  }
  }
  addEventListener('message',e=>{
   if(e.source!==parent)return
   const d=e.data
-  if(d?.type==='anketa:connect')report(true)
+  if(d?.type==='anketa:connect'){fit();report(true)}
   const value=typeof d==='string'?d:d?.type==='theme'?d.theme:null
   if(['dark','light','auto'].includes(value)){received=value;override=null;paint()}
  })
- new ResizeObserver(()=>{if(!timer)timer=setTimeout(()=>{timer=null;report()},175)}).observe(page)
+ // Coalesce animation frames so Flarum's growth limit is never hit by a single expansion.
+ function schedule(){
+  if(!timer)timer=setTimeout(()=>{timer=null;report()},160)
+ }
+ new ResizeObserver(schedule).observe(page)
+ addEventListener('resize',()=>{
+  if(innerHeight>=page.getBoundingClientRect().height)root.classList.add('auto-height')
+  schedule()
+ })
+ page.addEventListener('click',e=>{
+  if(e.target.closest('summary,#all'))fit()
+ })
+ page.addEventListener('transitionend',schedule)
  addEventListener('load',()=>report(true))
  document.fonts.ready.then(()=>{report();setTimeout(()=>report(true),500)})
  parent.postMessage({type:'anketa:ready'},'*')
